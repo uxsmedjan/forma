@@ -1,5 +1,5 @@
 import XCTest
-@testable import Rutform
+@testable import Forma
 
 final class SnapZoneTests: XCTestCase {
     func testSixthsSplitExistingPortraitRowsWithoutGaps() throws {

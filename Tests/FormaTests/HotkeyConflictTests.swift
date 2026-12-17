@@ -1,8 +1,8 @@
 import XCTest
-@testable import Rutform
+@testable import Forma
 
 final class HotkeyConflictTests: XCTestCase {
-    private let suiteName = "RutformTests.HotkeyConflict"
+    private let suiteName = "FormaTests.HotkeyConflict"
     private var defaults: UserDefaults!
     private var preferences: UserPreferences!
 

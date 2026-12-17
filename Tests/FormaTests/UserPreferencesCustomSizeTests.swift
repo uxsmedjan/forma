@@ -1,8 +1,8 @@
 import XCTest
-@testable import Rutform
+@testable import Forma
 
 final class UserPreferencesCustomSizeTests: XCTestCase {
-    private let suiteName = "RutformTests.UserPreferences"
+    private let suiteName = "FormaTests.UserPreferences"
     private var defaults: UserDefaults!
     private var preferences: UserPreferences!
 

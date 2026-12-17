@@ -79,7 +79,7 @@ struct PreferencesView: View {
             HStack(spacing: 12) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 58, height: 58)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Rutform").font(.title2.bold())
+                    Text("Forma").font(.title2.bold())
                     Text(tr("Place windows on any display.", "Placera fönster på alla skärmar."))
                         .foregroundStyle(.secondary)
                 }
@@ -109,7 +109,7 @@ struct PreferencesView: View {
     private var layout: some View {
         VStack(alignment: .leading, spacing: 14) {
             if model.conflict {
-                Label(tr("Quit Nudge Local to enable Rutform.", "Avsluta Nudge Local för att aktivera Rutform."),
+                Label(tr("Quit Nudge Local to enable Forma.", "Avsluta Nudge Local för att aktivera Forma."),
                       systemImage: "pause.circle")
             }
             if !model.allowed {
@@ -188,7 +188,7 @@ struct PreferencesView: View {
 
     private var exclusions: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(tr("Rutform leaves these apps alone.", "Rutform låter de här apparna vara.")).foregroundStyle(.secondary)
+            Text(tr("Forma leaves these apps alone.", "Forma låter de här apparna vara.")).foregroundStyle(.secondary)
             if model.ignored.isEmpty {
                 ContentUnavailableView(tr("No exclusions", "Inga undantag"), systemImage: "app.dashed",
                     description: Text(tr("Exclude the front app in the menu bar.", "Undanta den aktiva appen i menyraden.")))

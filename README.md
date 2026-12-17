@@ -1,32 +1,34 @@
-<p align="center"><img src="docs/icon.png" width="120" height="120" alt="Rutform app icon"></p>
+<p align="center"><img src="docs/icon.png" width="120" height="120" alt="Forma app icon"></p>
 
-# Rutform
+<h1 align="center">Forma</h1>
 
-Place a window with a shortcut or drag it to the edge of a display. On a portrait screen, thirds become rows automatically.
+<p align="center">Place a window with a shortcut or drag it to the edge of a display. On a portrait screen, thirds become rows automatically.</p>
 
-**macOS 14+ · English and Swedish · No third-party packages · MIT**
+<p align="center">macOS 14+ · English and Swedish · No third-party packages · MIT</p>
 
-## Build from source
+## Requirements
 
-Use a Mac with full Xcode 26 or newer for Icon Composer support. The build targets the architecture of the local Mac. The local development build uses an ad hoc signature.
+- macOS 14 or later. Forma is developed on macOS 27.
+- Xcode 26 or later to build, for the Icon Composer icon.
 
-1. Open a terminal in this project folder.
-2. Run the tests and build.
+## Install
 
-   ```sh
-   swift test
-   ./build.sh
-   ```
+There is no prebuilt release, so build it from source:
 
-3. Copy `build/Rutform.app` to Applications.
-4. Open the app. It runs in the menu bar without a Dock icon.
+```sh
+git clone https://github.com/uxsmedjan/forma.git
+cd forma
+./build.sh --install
+```
+
+`--install` builds the app for your Mac, copies it to `/Applications` and starts it. Forma runs in the menu bar and has no Dock icon. The build uses an ad hoc signature.
 
 ## First use
 
-Quit Nudge Local first if it is running. Rutform waits for it to quit before registering shortcuts or monitoring window drags.
+Quit Nudge Local first if it is running. Forma waits for it to quit before registering shortcuts or monitoring window drags.
 
-1. In Rutform, choose **Allow window control in Accessibility**.
-2. In System Settings → Privacy & Security → Accessibility, allow Rutform.
+1. In Forma, choose **Allow window control in Accessibility**.
+2. In System Settings → Privacy & Security → Accessibility, allow Forma.
 3. Focus an ordinary window and press **Control–Option–Left**.
 4. Press **Control–Option–Delete** to restore its previous frame.
 
@@ -47,28 +49,32 @@ Drag the title bar toward an edge or corner to see a placement preview. The top 
 
 Use **Settings → Layout** to save a custom size in points. Choose **Custom size** from the menu to apply it. **Shortcuts** lets you assign a shortcut, reset it or check for conflicts. Use **Exclude** in the menu to ignore the frontmost app. Restore it from **Settings → Excluded apps**.
 
-<img src="docs/settings.png" width="502" alt="Rutform settings for dragging and custom sizes">
+<img src="docs/settings.png" width="502" alt="Forma settings for dragging and custom sizes">
 
 ## Access and limits
 
-Rutform uses the macOS Accessibility API to move and resize the focused window. It observes mouse drags and releases while edge snapping is on. Carbon registers only assigned global shortcuts. The shortcut editor reads keys locally while you assign a shortcut.
+Forma uses the macOS Accessibility API to move and resize the focused window. It observes mouse drags and releases while edge snapping is on. Carbon registers only assigned global shortcuts. The shortcut editor reads keys locally while you assign a shortcut.
 
 The app keeps recent restore frames in memory. It stores shortcut choices, exclusions and layout preferences locally. It uses no private SkyLight fallback. Some apps restrict position or minimum size. Full-screen windows and apps without accessible windows may ignore placement requests. If another window manager responds to the same drag or shortcut, pause one of them.
 
 ## Origin
 
-Rutform adapts the MIT-licensed Nudge layout calculations, drag zones, shortcut definitions, preferences and tests. The project includes new window handling, native controls, English and Swedish text, and original artwork. The [credits](THIRD_PARTY_NOTICES.md) and [license](LICENSE) preserve the upstream attribution.
+Forma adapts the MIT-licensed Nudge layout calculations, drag zones, shortcut definitions, preferences and tests. The project includes new window handling, native controls, English and Swedish text, and original artwork. The [credits](THIRD_PARTY_NOTICES.md) and [license](LICENSE) preserve the upstream attribution.
 
 ## Updates and removal
 
 Choose **Open at Login** if you want the app to start when you sign in. The app has no automatic updater, telemetry, account or network service.
 
-To update, quit the app, build a new copy and replace the old one. macOS may ask you to grant permissions again after a locally signed rebuild.
+To update, run `git pull --ff-only` and `./build.sh --install` again. macOS may ask you to grant permissions again after a locally signed rebuild.
 
 1. Turn off **Open at Login**.
-2. Quit Rutform.
+2. Quit Forma.
 3. Move the app to the Trash.
 4. Remove its Accessibility entry in System Settings if you granted access.
+
+## Development
+
+Run `swift test` for the tests and `./build.sh` to build `build/Forma.app` without installing it. See [security and privacy](SECURITY.md) before you report a problem.
 
 ## License
 

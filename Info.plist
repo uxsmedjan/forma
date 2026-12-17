@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.uxsmedjan.rutform</string>
+	<string>io.github.uxsmedjan.forma</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleLocalizations</key>
@@ -12,15 +12,15 @@
 		<string>sv</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Rutform</string>
+	<string>Forma</string>
 	<key>CFBundleDisplayName</key>
-	<string>Rutform</string>
+	<string>Forma</string>
 	<key>CFBundleExecutable</key>
-	<string>Rutform</string>
+	<string>Forma</string>
 	<key>CFBundleIconFile</key>
-	<string>RutformIcon</string>
+	<string>FormaIcon</string>
 	<key>CFBundleIconName</key>
-	<string>RutformIcon</string>
+	<string>FormaIcon</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -38,6 +38,6 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 uxsmedjan · MIT</string>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>Rutform uses Accessibility to position and resize the focused window.</string>
+	<string>Forma uses Accessibility to position and resize the focused window.</string>
 </dict>
 </plist>

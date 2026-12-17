@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-final class Rutform: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate {
+final class Forma: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate {
     private let model = PreferencesModel()
     private let status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let prefs = UserPreferences.shared
@@ -21,8 +21,8 @@ final class Rutform: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
-        status.button?.image = menuMark("Rutform", fallback: "rectangle.split.2x1")
-        status.button?.toolTip = "Rutform"
+        status.button?.image = menuMark("Forma", fallback: "rectangle.split.2x1")
+        status.button?.toolTip = "Forma"
         status.menu = menu
         let events = NSWorkspace.shared.notificationCenter
         events.addObserver(self, selector: #selector(refresh), name: NSWorkspace.didLaunchApplicationNotification, object: nil)
@@ -120,13 +120,13 @@ final class Rutform: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
         }
         menu.addItem(.separator())
         menu.command(tr("Settings…", "Inställningar…"), symbol: "gearshape", key: ",") { [weak self] in self?.settings() }
-        menu.addFooter("Rutform")
+        menu.addFooter("Forma")
     }
 
     private func settings() {
         if window == nil {
             let panel = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(model: model)))
-            panel.title = "Rutform"
+            panel.title = "Forma"
             panel.styleMask = [.titled, .closable]
             panel.delegate = self
             panel.isReleasedWhenClosed = false
@@ -152,7 +152,7 @@ final class Rutform: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
 }
 
 let app = NSApplication.shared
-let delegate = Rutform()
+let delegate = Forma()
 app.setActivationPolicy(.accessory)
 app.delegate = delegate
 app.run()

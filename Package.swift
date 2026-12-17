@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "Rutform",
+    name: "Forma",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "Rutform"),
-        .testTarget(name: "RutformTests", dependencies: ["Rutform"])
+        .executableTarget(name: "Forma"),
+        .testTarget(name: "FormaTests", dependencies: ["Forma"])
     ]
 )
