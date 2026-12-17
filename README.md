@@ -41,6 +41,8 @@ Quit Nudge Local first if it is running. Rutform waits for it to quit before reg
 | Control–Option | Return / C / Delete | Maximize, center or restore |
 | Control–Option–Command | Left / Right | Move to the previous or next display |
 
+Choose **Sixths** to place the focused window in a grid of two columns and three rows. On a portrait display, hold **Shift** and drag the title bar to the left or right edge at the height of the desired row. Release the mouse when the preview highlights the cell. Assign shortcuts for the six positions in **Settings → Shortcuts**. They start unassigned.
+
 Drag the title bar toward an edge or corner to see a placement preview. The top edge maximizes on a landscape display. On portrait displays the top and bottom edges select halves. Repeat a side placement on a window that already fits the target to move to the facing edge on an adjacent display.
 
 Use **Settings → Layout** to save a custom size in points. Choose **Custom size** from the menu to apply it. **Shortcuts** lets you assign a shortcut, reset it or check for conflicts. Use **Exclude** in the menu to ignore the frontmost app. Restore it from **Settings → Excluded apps**.

@@ -27,7 +27,7 @@ final class DragSnapManager {
     func setEnabled(_ enabled: Bool) {
         if enabled && monitor == nil {
             monitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDragged, .leftMouseUp]) { [weak self] event in
-                self?.handle(event.type)
+                self?.handle(event)
             }
         } else if !enabled, let monitor {
             NSEvent.removeMonitor(monitor)
@@ -43,9 +43,9 @@ final class DragSnapManager {
         moving = false
     }
 
-    private func handle(_ type: NSEvent.EventType) {
+    private func handle(_ event: NSEvent) {
         let engine = WindowManager.shared
-        if type == .leftMouseUp {
+        if event.type == .leftMouseUp {
             defer { reset() }
             if let start, let destination, moving {
                 engine.place(start.window, in: destination, original: start.frame)
@@ -72,7 +72,8 @@ final class DragSnapManager {
         }
         let screen = Self.screen(at: cursor)
         let next = screen.flatMap { display in
-            Self.snapZone(nsCursor: cursor, screenFrame: display.frame, edgeThreshold: 24, cornerRadius: 115)
+            Self.snapZone(nsCursor: cursor, screenFrame: display.frame, edgeThreshold: 24, cornerRadius: 115,
+                          shiftHeld: event.modifierFlags.contains(.shift), visibleFrame: display.visibleFrame)
                 .flatMap { SnapZone.frame(for: $0, on: display) }
         }
         guard next != destination else { return }
@@ -98,7 +99,8 @@ final class DragSnapManager {
     /// Pure zone mapping in NS coordinates. On portrait screens the top and bottom
     /// edges snap to top/bottom halves instead of maximize/nothing.
     static func snapZone(nsCursor: CGPoint, screenFrame frame: CGRect,
-                         edgeThreshold: CGFloat, cornerRadius: CGFloat) -> SnapAction? {
+                         edgeThreshold: CGFloat, cornerRadius: CGFloat,
+                         shiftHeld: Bool = false, visibleFrame: CGRect? = nil) -> SnapAction? {
         let distLeft = nsCursor.x - frame.minX
         let distRight = frame.maxX - nsCursor.x
         let distTop = frame.maxY - nsCursor.y
@@ -108,6 +110,15 @@ final class DragSnapManager {
         let nearRight = distRight < edgeThreshold
         let nearTop = distTop < edgeThreshold
         let nearBottom = distBottom < edgeThreshold
+
+        let visible = visibleFrame ?? frame
+        if shiftHeld, (nearLeft || nearRight), SnapZone.isPortrait(visible) {
+            let fromTop = visible.maxY - nsCursor.y
+            let rowHeight = floor(visible.height / 3)
+            if fromTop < rowHeight { return nearLeft ? .topLeftSixth : .topRightSixth }
+            if fromTop < 2 * rowHeight { return nearLeft ? .middleLeftSixth : .middleRightSixth }
+            return nearLeft ? .bottomLeftSixth : .bottomRightSixth
+        }
 
         let inCornerLeft = distLeft < cornerRadius
         let inCornerRight = distRight < cornerRadius

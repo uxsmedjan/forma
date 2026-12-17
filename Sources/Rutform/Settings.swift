@@ -157,6 +157,9 @@ struct PreferencesView: View {
                     }
                 }
             }
+            Text(tr("On a portrait display, hold Shift and drag to either side to place a window in one of six cells.",
+                    "På en stående skärm kan du hålla ned Skift och dra till en sidokant för att välja en av sex rutor."))
+                .foregroundStyle(.secondary)
         }.padding(4)
     }
 

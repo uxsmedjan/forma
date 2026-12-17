@@ -7,16 +7,20 @@ final class SnapActionTests: XCTestCase {
             XCTAssertFalse(action.displayName.isEmpty)
         }
     }
-    func testAllActionsHaveDefaultHotkeys() {
+    func testOnlySixthsStartWithoutShortcuts() throws {
         for action in SnapAction.allCases {
-            XCTAssertGreaterThan(action.defaultHotkey.modifiers, 0)
+            if action.category == "Sixths" {
+                XCTAssertNil(action.defaultHotkey)
+            } else {
+                XCTAssertGreaterThan(try XCTUnwrap(action.defaultHotkey).modifiers, 0)
+            }
         }
     }
     func testActionCount() {
-        XCTAssertEqual(SnapAction.allCases.count, 19)
+        XCTAssertEqual(SnapAction.allCases.count, 25)
     }
     func testCategoriesAreValid() {
-        let valid = ["Halves", "Quarters", "Thirds", "Two Thirds", "Other", "Display"]
+        let valid = ["Halves", "Quarters", "Thirds", "Two Thirds", "Sixths", "Other", "Display"]
         for action in SnapAction.allCases {
             XCTAssertTrue(valid.contains(action.category))
         }

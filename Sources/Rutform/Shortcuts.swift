@@ -56,6 +56,12 @@ enum Command: Hashable {
         case .leftTwoThirds: return portrait ? tr("Top two thirds", "Övre två tredjedelar") : tr("Left two thirds", "Vänstra två tredjedelar")
         case .rightTwoThirds: return portrait ? tr("Bottom two thirds", "Nedre två tredjedelar") : tr("Right two thirds", "Högra två tredjedelar")
         case .centerTwoThirds: return tr("Middle two thirds", "Mellersta två tredjedelar")
+        case .topLeftSixth: return tr("Top left sixth", "Överst till vänster (1/6)")
+        case .topRightSixth: return tr("Top right sixth", "Överst till höger (1/6)")
+        case .middleLeftSixth: return tr("Middle left sixth", "Mitten till vänster (1/6)")
+        case .middleRightSixth: return tr("Middle right sixth", "Mitten till höger (1/6)")
+        case .bottomLeftSixth: return tr("Bottom left sixth", "Nederst till vänster (1/6)")
+        case .bottomRightSixth: return tr("Bottom right sixth", "Nederst till höger (1/6)")
         case .center: return tr("Center", "Centrera")
         case .maximize: return tr("Maximize", "Maximera")
         case .restore: return tr("Restore", "Återställ")
@@ -74,13 +80,14 @@ enum Command: Hashable {
         case .snap(.restore): symbol = "arrow.uturn.backward"
         case .snap(let action):
             let size = NSSize(width: 19, height: 19)
-            let isRow = portrait && (action.category == "Thirds" || action.category == "Two Thirds")
+            let isRow = portrait && ["Thirds", "Two Thirds", "Sixths"].contains(action.category)
             let frame = isRow ? CGRect(x: 3, y: 1, width: 13, height: 17) : CGRect(x: 1, y: 3, width: 17, height: 13)
             guard let area = SnapZone.frame(for: action, in: frame) else { return nil }
             let image = NSImage(size: size, flipped: false) { _ in
                 NSColor.black.set()
                 NSBezierPath(roundedRect: frame, xRadius: 2, yRadius: 2).stroke()
-                NSBezierPath(roundedRect: area.insetBy(dx: 1.4, dy: 1.4), xRadius: 1, yRadius: 1).fill()
+                let inset: CGFloat = action.category == "Sixths" ? 0.8 : 1.4
+                NSBezierPath(roundedRect: area.insetBy(dx: inset, dy: inset), xRadius: 1, yRadius: 1).fill()
                 return true
             }
             image.isTemplate = true

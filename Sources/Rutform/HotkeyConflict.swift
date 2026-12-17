@@ -11,7 +11,7 @@ enum HotkeyConflict {
     ) -> String? {
         for action in SnapAction.allCases {
             if action == excludingSnapAction { continue }
-            let existing = preferences.hotkey(for: action)
+            guard let existing = preferences.hotkey(for: action) else { continue }
             if existing.modifiers == modifiers && existing.keyCode == keyCode {
                 return action.displayName
             }

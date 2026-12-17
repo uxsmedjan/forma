@@ -6,6 +6,7 @@ enum SnapAction: String, CaseIterable {
     case topLeft, topRight, bottomLeft, bottomRight
     case leftThird, centerThird, rightThird
     case leftTwoThirds, centerTwoThirds, rightTwoThirds
+    case topLeftSixth, topRightSixth, middleLeftSixth, middleRightSixth, bottomLeftSixth, bottomRightSixth
     case maximize, center, restore
     case nextDisplay, previousDisplay
 
@@ -25,6 +26,12 @@ enum SnapAction: String, CaseIterable {
         case .leftTwoThirds: return "Left Two Thirds"
         case .centerTwoThirds: return "Center Two Thirds"
         case .rightTwoThirds: return "Right Two Thirds"
+        case .topLeftSixth: return "Top Left Sixth"
+        case .topRightSixth: return "Top Right Sixth"
+        case .middleLeftSixth: return "Middle Left Sixth"
+        case .middleRightSixth: return "Middle Right Sixth"
+        case .bottomLeftSixth: return "Bottom Left Sixth"
+        case .bottomRightSixth: return "Bottom Right Sixth"
         case .maximize: return "Maximize"
         case .center: return "Center"
         case .restore: return "Restore"
@@ -33,7 +40,7 @@ enum SnapAction: String, CaseIterable {
         }
     }
 
-    var defaultHotkey: (modifiers: UInt32, keyCode: UInt32) {
+    var defaultHotkey: ShortcutKey? {
         let ctrlOpt: UInt32 = UInt32(controlKey | optionKey)
         let ctrlOptCmd: UInt32 = UInt32(controlKey | optionKey | cmdKey)
         switch self {
@@ -51,6 +58,8 @@ enum SnapAction: String, CaseIterable {
         case .leftTwoThirds:   return (ctrlOpt, UInt32(kVK_ANSI_E))
         case .centerTwoThirds: return (ctrlOpt, UInt32(kVK_ANSI_R))
         case .rightTwoThirds:  return (ctrlOpt, UInt32(kVK_ANSI_T))
+        case .topLeftSixth, .topRightSixth, .middleLeftSixth, .middleRightSixth, .bottomLeftSixth, .bottomRightSixth:
+            return nil
         case .maximize:        return (ctrlOpt, UInt32(kVK_Return))
         case .center:          return (ctrlOpt, UInt32(kVK_ANSI_C))
         case .restore:         return (ctrlOpt, UInt32(kVK_Delete))
@@ -65,6 +74,8 @@ enum SnapAction: String, CaseIterable {
         case .topLeft, .topRight, .bottomLeft, .bottomRight: return "Quarters"
         case .leftThird, .centerThird, .rightThird: return "Thirds"
         case .leftTwoThirds, .centerTwoThirds, .rightTwoThirds: return "Two Thirds"
+        case .topLeftSixth, .topRightSixth, .middleLeftSixth, .middleRightSixth, .bottomLeftSixth, .bottomRightSixth:
+            return "Sixths"
         case .maximize, .center, .restore: return "Other"
         case .nextDisplay, .previousDisplay: return "Display"
         }

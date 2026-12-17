@@ -18,8 +18,8 @@ final class HotkeyConflictTests: XCTestCase {
         super.tearDown()
     }
 
-    func testLeftHalfDefaultConflictsWithItselfWhenNotExcluded() {
-        let hotkey = SnapAction.leftHalf.defaultHotkey
+    func testLeftHalfDefaultConflictsWithItselfWhenNotExcluded() throws {
+        let hotkey = try XCTUnwrap(SnapAction.leftHalf.defaultHotkey)
         let conflict = HotkeyConflict.conflictDescription(
             modifiers: hotkey.modifiers,
             keyCode: hotkey.keyCode,
@@ -28,8 +28,8 @@ final class HotkeyConflictTests: XCTestCase {
         XCTAssertEqual(conflict, SnapAction.leftHalf.displayName)
     }
 
-    func testExcludingSnapActionSkipsSelfConflict() {
-        let hotkey = SnapAction.leftHalf.defaultHotkey
+    func testExcludingSnapActionSkipsSelfConflict() throws {
+        let hotkey = try XCTUnwrap(SnapAction.leftHalf.defaultHotkey)
         let conflict = HotkeyConflict.conflictDescription(
             modifiers: hotkey.modifiers,
             keyCode: hotkey.keyCode,
@@ -39,8 +39,8 @@ final class HotkeyConflictTests: XCTestCase {
         XCTAssertNil(conflict)
     }
 
-    func testCustomSizeHotkeyConflictsWithSnapAction() {
-        let snapHotkey = SnapAction.rightHalf.defaultHotkey
+    func testCustomSizeHotkeyConflictsWithSnapAction() throws {
+        let snapHotkey = try XCTUnwrap(SnapAction.rightHalf.defaultHotkey)
         preferences.setCustomSizeHotkey(modifiers: snapHotkey.modifiers, keyCode: snapHotkey.keyCode)
         let conflict = HotkeyConflict.conflictDescription(
             modifiers: snapHotkey.modifiers,
@@ -49,6 +49,17 @@ final class HotkeyConflictTests: XCTestCase {
             excludingCustomSize: true
         )
         XCTAssertEqual(conflict, SnapAction.rightHalf.displayName)
+    }
+
+    func testSixthShortcutCanBeAssignedAndCleared() {
+        let action = SnapAction.middleRightSixth
+        XCTAssertNil(preferences.hotkey(for: action))
+        preferences.setCustomHotkey(for: action, modifiers: 768, keyCode: 0)
+        XCTAssertEqual(HotkeyConflict.conflictDescription(modifiers: 768, keyCode: 0, preferences: preferences),
+                       action.displayName)
+        preferences.resetHotkey(for: action)
+        XCTAssertNil(preferences.hotkey(for: action))
+        XCTAssertNil(HotkeyConflict.conflictDescription(modifiers: 768, keyCode: 0, preferences: preferences))
     }
 
     func testConflictUsesInjectedPreferencesNotShared() {

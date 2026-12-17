@@ -95,6 +95,9 @@ final class Rutform: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowDe
             for action in [SnapAction.leftHalf, .rightHalf, .topHalf, .bottomHalf] { add(.snap(action), to: menu) }
             group(tr("Quarters", "Fjärdedelar"), [.topLeft, .topRight, .bottomLeft, .bottomRight])
             group(tr("Thirds", "Tredjedelar"), [.leftThird, .centerThird, .rightThird])
+            group(tr("Sixths", "Sjättedelar"), [
+                .topLeftSixth, .topRightSixth, .middleLeftSixth, .middleRightSixth, .bottomLeftSixth, .bottomRightSixth
+            ])
             group(tr("Two thirds", "Två tredjedelar"), [.leftTwoThirds, .centerTwoThirds, .rightTwoThirds])
             menu.addItem(.separator())
             for action in [SnapAction.maximize, .center] { add(.snap(action), to: menu) }

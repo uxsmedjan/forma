@@ -40,15 +40,16 @@ final class UserPreferencesCustomSizeTests: XCTestCase {
         XCTAssertEqual(preferences.customWindowSize.height, CustomWindowSize.defaultSize.height)
     }
 
-    func testBuiltInCustomHotkeySetAndReset() {
+    func testBuiltInCustomHotkeySetAndReset() throws {
         preferences.setCustomHotkey(for: .leftHalf, modifiers: 768, keyCode: 0)
-        XCTAssertEqual(preferences.hotkey(for: .leftHalf).modifiers, 768)
-        XCTAssertEqual(preferences.hotkey(for: .leftHalf).keyCode, 0)
+        XCTAssertEqual(preferences.hotkey(for: .leftHalf)?.modifiers, 768)
+        XCTAssertEqual(preferences.hotkey(for: .leftHalf)?.keyCode, 0)
 
         preferences.resetHotkey(for: .leftHalf)
-        let restored = preferences.hotkey(for: .leftHalf)
-        XCTAssertEqual(restored.modifiers, SnapAction.leftHalf.defaultHotkey.modifiers)
-        XCTAssertEqual(restored.keyCode, SnapAction.leftHalf.defaultHotkey.keyCode)
+        let restored = try XCTUnwrap(preferences.hotkey(for: .leftHalf))
+        let original = try XCTUnwrap(SnapAction.leftHalf.defaultHotkey)
+        XCTAssertEqual(restored.modifiers, original.modifiers)
+        XCTAssertEqual(restored.keyCode, original.keyCode)
         XCTAssertNil(preferences.customHotkey(for: .leftHalf))
     }
 }

@@ -60,6 +60,26 @@ final class DragSnapZoneDetectionTests: XCTestCase {
                                  edgeThreshold: 100, cornerRadius: 200)
     }
 
+    func testShiftDragSelectsSixthsUsingVisibleRowsAndPhysicalEdges() {
+        let visible = CGRect(x: 1960, y: -390, width: 1040, height: 1871)
+        func shifted(_ x: CGFloat, _ y: CGFloat) -> SnapAction? {
+            DragSnapManager.snapZone(nsCursor: CGPoint(x: x, y: y), screenFrame: portrait,
+                                     edgeThreshold: 24, cornerRadius: 115, shiftHeld: true, visibleFrame: visible)
+        }
+        let left = portrait.minX + 1
+        let right = portrait.maxX - 1
+        XCTAssertEqual(shifted(left, portrait.maxY - 1), .topLeftSixth)
+        XCTAssertEqual(shifted(right, visible.maxY - 622), .topRightSixth)
+        XCTAssertEqual(shifted(left, visible.maxY - 623), .middleLeftSixth)
+        XCTAssertEqual(shifted(right, visible.maxY - 1245), .middleRightSixth)
+        XCTAssertEqual(shifted(left, visible.maxY - 1246), .bottomLeftSixth)
+        XCTAssertEqual(shifted(right, portrait.minY + 1), .bottomRightSixth)
+        XCTAssertNil(shifted(portrait.midX, portrait.midY))
+        XCTAssertEqual(shifted(portrait.midX, portrait.maxY - 1), .topHalf)
+        XCTAssertEqual(DragSnapManager.snapZone(nsCursor: CGPoint(x: 1, y: landscape.midY), screenFrame: landscape,
+                                                edgeThreshold: 24, cornerRadius: 115, shiftHeld: true), .leftHalf)
+    }
+
     func testPortraitTopEdgeSnapsTopHalf() {
         XCTAssertEqual(zone(portrait.midX, portrait.maxY - 2, portrait), .topHalf)
     }

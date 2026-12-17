@@ -34,7 +34,7 @@ final class UserPreferences {
         defaults.set(dict, forKey: "customShortcuts")
     }
 
-    func hotkey(for action: SnapAction) -> (modifiers: UInt32, keyCode: UInt32) {
+    func hotkey(for action: SnapAction) -> ShortcutKey? {
         return customHotkey(for: action) ?? action.defaultHotkey
     }
 

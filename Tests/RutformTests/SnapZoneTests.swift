@@ -2,6 +2,25 @@ import XCTest
 @testable import Rutform
 
 final class SnapZoneTests: XCTestCase {
+    func testSixthsSplitExistingPortraitRowsWithoutGaps() throws {
+        let frame = CGRect(x: -1081, y: -230, width: 1081, height: 1901)
+        let rows: [(SnapAction, SnapAction, SnapAction)] = [
+            (.leftThird, .topLeftSixth, .topRightSixth),
+            (.centerThird, .middleLeftSixth, .middleRightSixth),
+            (.rightThird, .bottomLeftSixth, .bottomRightSixth)
+        ]
+        for (third, left, right) in rows {
+            let row = try XCTUnwrap(SnapZone.frame(for: third, in: frame))
+            let a = try XCTUnwrap(SnapZone.frame(for: left, in: frame))
+            let b = try XCTUnwrap(SnapZone.frame(for: right, in: frame))
+            XCTAssertEqual(a, CGRect(x: row.minX, y: row.minY, width: 540, height: row.height))
+            XCTAssertEqual(b, CGRect(x: a.maxX, y: row.minY, width: 541, height: row.height))
+            XCTAssertEqual(a.union(b), row)
+            XCTAssertEqual(left.neighbor?.opposite, right)
+            XCTAssertEqual(right.neighbor?.opposite, left)
+        }
+    }
+
     func testLeftHalf() {
         guard let screen = NSScreen.main else { return }
         let f = screen.visibleFrame

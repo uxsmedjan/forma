@@ -55,6 +55,12 @@ struct SnapZone {
         case .rightTwoThirds:
             let thirdW = floor(f.width / 3)
             return CGRect(x: f.minX + thirdW, y: f.minY, width: f.width - thirdW, height: f.height)
+        case .topLeftSixth, .topRightSixth:
+            return splitRow(.leftThird, in: f, left: action == .topLeftSixth)
+        case .middleLeftSixth, .middleRightSixth:
+            return splitRow(.centerThird, in: f, left: action == .middleLeftSixth)
+        case .bottomLeftSixth, .bottomRightSixth:
+            return splitRow(.rightThird, in: f, left: action == .bottomLeftSixth)
         case .maximize:
             return f
         case .center:
@@ -62,6 +68,12 @@ struct SnapZone {
         case .restore, .nextDisplay, .previousDisplay:
             return nil
         }
+    }
+
+    private static func splitRow(_ third: SnapAction, in frame: CGRect, left: Bool) -> CGRect? {
+        guard let row = portraitRowFrame(for: third, in: frame) else { return nil }
+        let halves = row.divided(atDistance: floor(row.width / 2), from: .minXEdge)
+        return left ? halves.slice : halves.remainder
     }
 
     /// On portrait screens thirds stack as rows: left → top, center → middle, right → bottom.
